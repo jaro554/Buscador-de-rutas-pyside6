@@ -11,6 +11,10 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
+from models.route import Route
+from services.geocoding import geocode
+from services.routing import get_route
+from services.map_window import generate_map
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -54,7 +58,7 @@ class MainWindow(QMainWindow):
         self.map_view.setHtml(
             "<body style='display:flex;justify-content:center;align-items:center;"
             "height:100vh;font-family:sans-serif;background:#f0f0f0;'>"
-            "<h2>MAPA INTERACTIVO (Vista previa)</h2></body>"
+            "<h2>Ingresa un origen y un destino para trazar la ruta</h2></body>"
         )
 
         main_layout.addWidget(self.map_view, stretch=1)
@@ -73,5 +77,38 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Campos vacíos", "Ingresa origen y destino.")
             return
 
-        self.distance_label.setText("Distancia: 12.4 km")
-        self.duration_label.setText("Duración:  18 min")
+        self.search_button.setEnabled(False)
+        self.search_button.setText("Calculando la ruta")
+
+        try:
+            #Geocoding
+            origin_coords = geocode(origen)
+            dest_coords = geocode(destino)
+
+            #Calcular la ruta
+            geometry, distance_km, duration_min = get_route(origin_coords, dest_coords)
+
+            #poner en el modelo para poder visualizar en el mapa
+            ruta  =Route(
+                origin_address= origen,
+                destination_address= destino,
+                origin_coords= origin_coords,
+                destination_coords= dest_coords,
+                geometry= geometry,
+                distance_km= distance_km,
+                duration_min= duration_min,
+            )
+
+            #generar mapa html y cargarlo
+            map_path = generate_map(ruta)
+            self.map_view.setUrl(QUrl.fromLocalFile(map_path))
+
+            # etiquetas de distancia y tiempo
+            self.distance_label.setText(f"Distancia: {ruta.distance_km} km")
+            self.duration_label.setText(f"Duracion: {ruta.duration_min} min")
+
+        except exec as error:
+            QMessageBox.critical(self, "Error", f"No se pudo completar la operacion:\n{error}")
+
+        self.search_button.setEnabled(True)
+        self.search_button.setText("Buscar ruta")
