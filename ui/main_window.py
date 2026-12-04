@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
         dest_layout = QHBoxLayout()
         dest_layout.addWidget(QLabel("Destino:"))
         self.dest_input = QLineEdit()
-        self.dest_input.setPlaceholderText("Plaza de Armas, San Luis Potosí")
+        self.dest_input.setPlaceholderText("Museo del Ferrocarril Jesus Garcia Corona")
         dest_layout.addWidget(self.dest_input)
         main_layout.addLayout(dest_layout)
 
@@ -101,7 +101,9 @@ class MainWindow(QMainWindow):
 
             #generar mapa html y cargarlo
             map_path = generate_map(ruta)
-            self.map_view.setUrl(QUrl.fromLocalFile(map_path))
+            with open(map_path, "r", encoding="utf-8") as f:
+                html_content = f.read()
+            self.map_view.setHtml(html_content, baseUrl=QUrl("https://localhost"))
 
             # etiquetas de distancia y tiempo
             self.distance_label.setText(f"Distancia: {ruta.distance_km} km")

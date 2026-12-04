@@ -25,14 +25,14 @@ def get_route(
     response.raise_for_status()
     data = response.json()
 
-    features = data.get["features", []]
+    features = data.get("features", [])
 
     if not features:
         raise ValueError("No se pudo calcular la lista de puntos necesaria para la ruta")
 
     feature = features[0]
 
-    raw_coords = feature["properties"]["summary"]
+    raw_coords = feature["geometry"]["coordinates"]
     geometry = [(lat, lon) for lon, lat in raw_coords]
 
     summary = feature["properties"]["summary"]
