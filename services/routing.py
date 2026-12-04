@@ -25,7 +25,7 @@ def get_route(
     response.raise_for_status()
     data = response.json()
 
-    features = data.post["features", []]
+    features = data.get["features", []]
 
     if not features:
         raise ValueError("No se pudo calcular la lista de puntos necesaria para la ruta")
