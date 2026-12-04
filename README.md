@@ -19,7 +19,21 @@ Mapa/
     └── main_window.py       # Interfaz gráfica principal realizada con PySide6
 ```
 
-### Instalacion 
+# Instalacion profesor
+### Instancias
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+### Ejecucion
+python main.py
+(la API_KEY ya vieen en el archivo .env)
+
+### VIDEO
+https://drive.google.com/file/d/1sbmmS3uYtIAEIkZu2S4etc-sMvULGNs1/view?usp=drive_link
+
+
+### Instalacion desde Git Hub
 git clone <URL_DE_TU_REPOSITORIO>
 cd Mapa
 
