@@ -107,7 +107,7 @@ class MainWindow(QMainWindow):
             self.distance_label.setText(f"Distancia: {ruta.distance_km} km")
             self.duration_label.setText(f"Duracion: {ruta.duration_min} min")
 
-        except exec as error:
+        except Exception as error:
             QMessageBox.critical(self, "Error", f"No se pudo completar la operacion:\n{error}")
 
         self.search_button.setEnabled(True)

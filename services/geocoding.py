@@ -15,7 +15,8 @@ def geocode(address: str) -> tuple[float, float]:
     params = {
         "api_key": API_KEY,
         "text": address,
-        "size": 1
+        "size": 1,
+        "boundary.country": "MEX",
     }
 
     response = requests.get(url, params=params, timeout=10)
